@@ -1,0 +1,84 @@
+body {
+  margin-bottom: 120px;
+}
+.fractions-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.fraction {
+    display: flex;
+    flex-direction: column;   
+    align-items: center;
+    width:100%;
+    width: 80px;
+}
+.fraction-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: black;
+    margin: 2px 0;
+}
+.operation {
+    font-size: 24px;          
+    display: flex;
+    align-items: center;
+}
+.exercise-container {
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    gap: 20px;
+    margin-top: 50px;
+}
+.fraction input {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    font-size: 24px; 
+    padding: 5px;  
+}
+
+.operation, .equation {
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+}
+#check-btn, #reset-btn, #new-btn {
+    font-size: 24px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    align-self: center;
+}
+.check-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+#difficulty {
+    font-size: 24px;
+    padding: 5px;
+    margin-left: 10px;
+
+}
+#whole-txt {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.correct {
+    background-color: lightgreen;
+}
+
+.incorrect {
+    background-color: lightcoral;
+}
+
+.equivalent {
+    background-color: lightyellow;
+}
