@@ -116,43 +116,53 @@ function displayTask(num1, den1, num2, den2) {
   document.getElementById("den1").value = den1;
   document.getElementById("num2").value = num2;
   document.getElementById("den2").value = den2;
-
 }
-
 
 function checkAnswers() {
   const num1 = parseInt(document.getElementById("num1").value);
   const den1 = parseInt(document.getElementById("den1").value);
   const num2 = parseInt(document.getElementById("num2").value);
   const den2 = parseInt(document.getElementById("den2").value);
-  const convNum1 = parseInt(document.getElementById("conv-num1").value);
-  const convDen1 = parseInt(document.getElementById("conv-den1").value);
-  const convNum2 = parseInt(document.getElementById("conv-num2").value);
-  const convDen2 = parseInt(document.getElementById("conv-den2").value);
+  const inputNum1 = parseInt(document.getElementById("inputNum1").value);
+  const inputDen1 = parseInt(document.getElementById("inputDen1").value);
+  const inputNum2 = parseInt(document.getElementById("inputNum2").value);
+  const inputDen2 = parseInt(document.getElementById("inputDen2").value);
   const resultNum = parseInt(document.getElementById("result-num").value);
   const resultDen = parseInt(document.getElementById("result-den").value);
 
-  document.getElementById("num1").classList.remove("correct", "incorrect", "equivalent");
-  document.getElementById("den1").classList.remove("correct", "incorrect", "equivalent");
-  document.getElementById("num2").classList.remove("correct", "incorrect", "equivalent");
-  document.getElementById("den2").classList.remove("correct", "incorrect", "equivalent");
-  document.getElementById("conv-num1").classList.remove("correct", "incorrect", "equivalent");
-  document.getElementById("conv-den1").classList.remove("correct", "incorrect", "equivalent");
-  document.getElementById("conv-num2").classList.remove("correct", "incorrect", "equivalent");
-  document.getElementById("conv-den2").classList.remove("correct", "incorrect", "equivalent");
-  document.getElementById("result-num").classList.remove("correct", "incorrect", "equivalent");
-  document.getElementById("result-den").classList.remove("correct", "incorrect", "equivalent");
-  
   const gcd = greatestCommonDenominator(den1, den2);
-  if (gcd == conv-den1)
-
-
-
-  // Oblicz prawidłowe odpowiedzi dla step2 i step3
-  // Porównaj, dodaj klasy .correct, .incorrect, .equivalent
-  // Jeśli poprawne, dodaj experience
-  // Sprawdź level up
+  if (gcd == inputDen1 && gcd == inputDen2) {
+    document.getElementById("inputDen1").classList.add("correct");
+    document.getElementById("inputDen2").classList.add("correct");
+  } else if (gcd % inputDen1 === 0 && gcd % inputDen2 === 0) {
+    document.getElementById("inputDen1").classList.add("equivalent");
+    document.getElementById("inputDen2").classList.add("equivalent");
+  } else {
+    document.getElementById("inputDen1").classList.add("incorrect");
+    document.getElementById("inputDen2").classList.add("incorrect");
+  }
+  const correctNum1 = num1 * (inputDen1 / den1);
+  const correctNum2 = num2 * (inputDen2 / den2);
+  if (inputNum1 == correctNum1) {
+    document.getElementById("inputNum1").classList.add("correct");
+  } else if (inputNum1 % correctNum1 === 0) {
+    document.getElementById("inputNum1").classList.add("equivalent");
+  } else {
+    document.getElementById("inputNum1").classList.add("incorrect");
+  }
+  if (inputNum2 == correctNum2) {
+    document.getElementById("inputNum2").classList.add("correct");
+  } else if (inputNum2 % correctNum2 === 0) {
+    document.getElementById("inputNum2").classList.add("equivalent");
+  } else {
+    document.getElementById("inputNum2").classList.add("incorrect");
+  }
 }
+
+// Oblicz prawidłowe odpowiedzi dla step2 i step3
+// Porównaj, dodaj klasy .correct, .incorrect, .equivalent
+// Jeśli poprawne, dodaj experience
+// Sprawdź level up
 
 // Reset ćwiczenia
 function resetExercise() {
@@ -179,26 +189,44 @@ function loadExperience() {
   const saved = localStorage.getItem("fractionExperience");
   if (saved) {
     experience = parseInt(saved);
-    // Ustaw currentLevel na podstawie experience
   }
 }
 
 // Inicjalizacja
 document.addEventListener("DOMContentLoaded", function () {
   loadExperience();
-  // Ustaw poziom w select na currentLevel
+  let currentLevel = parseInt(document.getElementById("difficulty").value);
+
   document.getElementById("difficulty").value = currentLevel;
 
-  // Generuj pierwsze zadanie
-  const { num1, den1, num2, den2 } = generateFraction(currentLevel);
-  displayTask(num1, den1, num2, den2);
+  const denInput1 = document.getElementById("inputDen1");
+  const denInput2 = document.getElementById("inputDen2");
 
+  denInput1.addEventListener(
+    "input",
+    () => (denInput2.value = denInput1.value),
+  );
+  denInput2.addEventListener(
+    "input",
+    () => (denInput1.value = denInput2.value),
+  );
+
+  // Generuj pierwsze zadanie
+  let [num1, den1] = generateFraction(currentLevel);
+  let [num2, den2] = generateFraction(currentLevel);
+  displayTask(num1, den1, num2, den2);
   // Event listeners
   document.getElementById("difficulty").addEventListener("change", function () {
     currentLevel = parseInt(this.value);
     resetExercise();
+    document
+      .getElementById("new-btn")
+      .addEventListener("click", () => fractionsGenerator(currentLevel));
+    document
+      .getElementById("check-btn")
+      .addEventListener("click", checkAnswers);
+    document
+      .getElementById("reset-btn")
+      .addEventListener("click", resetExercise);
   });
-
-  document.getElementById("check-btn").addEventListener("click", checkAnswers);
-  document.getElementById("reset-btn").addEventListener("click", resetExercise);
 });
